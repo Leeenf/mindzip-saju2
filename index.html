@@ -131,6 +131,92 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
   h1{font-size:23px}
   .pillar strong{font-size:18px}
 }
+  /* MINDZIP SAJU 추가 기능 */
+.marriage-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(200,169,107,.4);
+  background: linear-gradient(135deg,#202c40,#111d30);
+}
+
+.marriage-card .coming-soon {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid rgba(200,169,107,.45);
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.marriage-card h2 {
+  color: var(--gold2);
+}
+
+.marriage-lock {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.marriage-card .secondary {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.loading-box {
+  text-align: center;
+  padding: 30px 16px;
+}
+
+.loading-moon {
+  font-size: 38px;
+  color: var(--gold);
+  animation: moonPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes moonPulse {
+  0%,100% { opacity:.55; transform:scale(.95); }
+  50% { opacity:1; transform:scale(1.08); }
+}
+
+.loading-title {
+  color: var(--gold2);
+  font: 500 17px 'Noto Serif KR',serif;
+  margin: 17px 0 9px;
+}
+
+.loading-message {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  min-height: 44px;
+}
+
+.loading-time {
+  color: var(--gold);
+  font-size: 13px;
+  margin-top: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading-note {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.loading-warning {
+  color: #ead9b5;
+  background: rgba(200,169,107,.1);
+  border: 1px solid rgba(200,169,107,.3);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 17px;
+  font-size: 11px;
+  line-height: 1.8;
+}
 @media print{
   body{background:white;color:#222}
   .card,.year-card{background:white;color:#222;box-shadow:none}
@@ -230,7 +316,22 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
     AI 분석을 위해 서버로 전송됩니다.
   </p>
 </section>
-
+<section class="card marriage-card">
+  <div class="coming-soon">PREMIUM CONTENT · COMING SOON</div>
+  <div class="marriage-lock">♕</div>
+  <h2>두 사람의 결혼운 심층 리포트</h2>
+  <p class="desc">
+    단순한 궁합을 넘어 두 사람이 함께 살아갈 때의 흐름을 살펴봅니다.
+    결혼을 고려하기 좋은 시기, 생활 방식의 조화,
+    현실적인 관계의 과제를 심층적으로 분석하는 프리미엄 콘텐츠입니다.
+  </p>
+  <div class="notice">
+    현재 준비 중인 서비스입니다. 정식 출시 후 이용할 수 있습니다.
+  </div>
+  <button class="secondary" type="button" disabled style="width:100%;margin-top:14px;">
+    🔒 출시 예정
+  </button>
+</section>
 <section id="result" class="hidden" aria-live="polite"></section>
 </main>
 
@@ -659,22 +760,112 @@ function renderReport(data) {
   });
 }
 
+
 async function analyze() {
   const btn = $("analyzeBtn");
   const result = $("result");
 
+  let timer = null;
+  let startedAt = null;
+
+  // 먼저 입력값을 확인해 잘못된 요청으로 로딩이 시작되지 않게 합니다.
+  let people;
+  let relationshipContext;
+
+  try {
+    people = [getPerson("personA", "나")];
+
+    if (mode === "couple") {
+      people.push(getPerson("personB", "상대방"));
+    }
+
+    relationshipContext = getRelationshipContext();
+
+  } catch (err) {
+    result.classList.remove("hidden");
+    result.innerHTML = `
+      <div class="card">
+        <div class="error">${escapeHTML(err.message)}</div>
+      </div>
+    `;
+    result.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
   btn.disabled = true;
-  btn.textContent = "만세력 계산과 AI 프리미엄 해석 중...";
+  btn.textContent = "AI 심층 분석을 준비하고 있습니다...";
 
   result.classList.remove("hidden");
 
   result.innerHTML = `
-    <div class="loading">
-      ☾<br>
-      사주 원국과 두 사람의 관계를 해석하고 있습니다.<br>
-      <small>2026~2030년 연도별 흐름도 함께 분석합니다.</small>
+    <div class="card">
+      <div class="loading-box">
+        <div class="loading-moon">☾</div>
+
+        <div class="loading-title">
+          MINDZIP PREMIUM ANALYSIS
+        </div>
+
+        <div id="loadingMessage" class="loading-message">
+          출생 정보를 확인하고 분석을 준비하고 있습니다.
+        </div>
+
+        <div class="loading-time">
+          분석 경과 시간 <strong id="loadingSeconds">0</strong>초
+        </div>
+
+        <div class="loading-note">
+          일반적으로 약 20~60초 정도 소요될 수 있습니다.<br>
+          분석 내용과 서버 상황에 따라 더 오래 걸릴 수 있습니다.
+        </div>
+
+        <div id="loadingWarning" class="loading-warning hidden">
+          분석이 평소보다 오래 걸리고 있습니다.<br>
+          결과를 생성하고 있으니 잠시만 기다려 주세요.
+        </div>
+      </div>
     </div>
   `;
+
+  startedAt = Date.now();
+
+  function updateLoading() {
+    const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+
+    const seconds = $("loadingSeconds");
+    const message = $("loadingMessage");
+    const warning = $("loadingWarning");
+
+    if (seconds) {
+      seconds.textContent = elapsed;
+    }
+
+    if (!message) return;
+
+    if (elapsed < 5) {
+      message.textContent =
+        "출생 정보를 확인하고 만세력 계산을 준비하고 있습니다.";
+    } else if (elapsed < 15) {
+      message.textContent =
+        "두 사람의 사주 원국과 오행의 관계를 살펴보고 있습니다.";
+    } else if (elapsed < 40) {
+      message.textContent =
+        "AI가 궁합과 감정 패턴을 심층적으로 분석하고 있습니다.";
+    } else if (elapsed < 60) {
+      message.textContent =
+        "2026~2030년의 관계 흐름과 재회에 관한 내용을 정리하고 있습니다.";
+    } else {
+      message.textContent =
+        "분석 결과를 생성하고 있습니다. 조금만 더 기다려 주세요.";
+
+      if (warning) {
+        warning.classList.remove("hidden");
+      }
+    }
+  }
+
+  updateLoading();
+  timer = setInterval(updateLoading, 1000);
 
   try {
     if (!firebase.apps.length) {
@@ -689,17 +880,9 @@ async function analyze() {
 
     const callable = firebase.app()
       .functions(FUNCTIONS_REGION)
-      .httpsCallable("generateSajuReport", { timeout: 120000 });
-
-    const people = [
-      getPerson("personA", "나")
-    ];
-
-    if (mode === "couple") {
-      people.push(getPerson("personB", "상대방"));
-    }
-
-    const relationshipContext = getRelationshipContext();
+      .httpsCallable("generateSajuReport", {
+        timeout: 120000
+      });
 
     const response = await callable({
       mode,
@@ -715,37 +898,57 @@ async function analyze() {
     });
 
   } catch (err) {
-    console.error(err);
+    console.error("MINDZIP SAJU 분석 오류:", err);
 
     let message = err.message || "분석 중 오류가 발생했습니다.";
 
     if (err.code === "functions/unauthenticated") {
-      message = "익명 인증이 필요합니다. Firebase Authentication에서 익명 로그인을 활성화해 주세요.";
+      message =
+        "익명 인증이 필요합니다. Firebase Authentication에서 익명 로그인을 활성화해 주세요.";
     }
 
     if (err.code === "functions/resource-exhausted") {
-      message = "오늘 사용할 수 있는 분석 횟수를 초과했습니다. 내일 다시 이용해 주세요.";
+      message =
+        "오늘 사용할 수 있는 분석 횟수를 초과했습니다. 내일 다시 이용해 주세요.";
     }
 
     if (err.code === "functions/not-found") {
-      message = "Cloud Function을 찾을 수 없습니다. 함수 배포 리전과 이름을 확인해 주세요.";
+      message =
+        "Cloud Function을 찾을 수 없습니다. 함수 이름과 배포 리전을 확인해 주세요.";
+    }
+
+    if (err.code === "functions/deadline-exceeded") {
+      message =
+        "분석 시간이 너무 길어 요청이 종료되었습니다. 잠시 후 다시 시도해 주세요.";
     }
 
     result.innerHTML = `
       <div class="card">
         <div class="error">${escapeHTML(message)}</div>
         <p class="notice">
-          Firebase 인증, Cloud Functions 배포 및 OpenAI API 사용량을 확인해 주세요.
+          잠시 후 다시 시도해 주세요.
+          문제가 반복되면 Firebase Functions 로그와 OpenAI 사용량을 확인해 주세요.
         </p>
+        <button class="secondary" type="button"
+          onclick="document.getElementById('result').classList.add('hidden')">
+          확인
+        </button>
       </div>
     `;
+
   } finally {
+    if (timer) {
+      clearInterval(timer);
+    }
+
     btn.disabled = false;
+
     btn.textContent = mode === "couple"
       ? "두 사람의 프리미엄 궁합·재회운 분석하기 ✦"
       : "나의 사주 심층 분석하기 ✦";
   }
 }
+
 
 $("analyzeBtn").addEventListener("click", analyze);
 </script>
