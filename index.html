@@ -1,23 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-K4EL0E1LLH"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-42PDBZ6TG6');
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>MINDZIP SAJU | 운명과 운명이 만나는 곳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root{
   --bg:#101827;--panel:#192438;--gold:#c8a96b;
@@ -141,53 +131,91 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
   h1{font-size:23px}
   .pillar strong{font-size:18px}
 }
+  /* MINDZIP SAJU 추가 기능 */
+.marriage-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(200,169,107,.4);
+  background: linear-gradient(135deg,#202c40,#111d30);
+}
 
-/* MINDZIP SAJU 추가 기능 */
-.marriage-card{
-  position:relative;overflow:hidden;
-  border:1px solid rgba(200,169,107,.4);
-  background:linear-gradient(135deg,#202c40,#111d30)
+.marriage-card .coming-soon {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid rgba(200,169,107,.45);
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
 }
-.marriage-card .coming-soon{
-  display:inline-block;color:var(--gold);
-  border:1px solid rgba(200,169,107,.45);
-  border-radius:20px;padding:5px 11px;
-  font-size:9px;letter-spacing:2px;margin-bottom:12px
+
+.marriage-card h2 {
+  color: var(--gold2);
 }
-.marriage-card h2{color:var(--gold2)}
-.marriage-lock{font-size:28px;margin-bottom:10px}
-.marriage-card .secondary{opacity:.55;cursor:not-allowed}
-.loading-box{text-align:center;padding:30px 16px}
-.loading-moon{
-  font-size:38px;color:var(--gold);
-  animation:moonPulse 1.8s ease-in-out infinite
+
+.marriage-lock {
+  font-size: 28px;
+  margin-bottom: 10px;
 }
-@keyframes moonPulse{
-  0%,100%{opacity:.55;transform:scale(.95)}
-  50%{opacity:1;transform:scale(1.08)}
+
+.marriage-card .secondary {
+  opacity: .55;
+  cursor: not-allowed;
 }
-.loading-title{
-  color:var(--gold2);
-  font:500 17px 'Noto Serif KR',serif;
-  margin:17px 0 9px
+
+.loading-box {
+  text-align: center;
+  padding: 30px 16px;
 }
-.loading-message{
-  color:var(--muted);font-size:12px;
-  line-height:1.9;min-height:44px
+
+.loading-moon {
+  font-size: 38px;
+  color: var(--gold);
+  animation: moonPulse 1.8s ease-in-out infinite;
 }
-.loading-time{
-  color:var(--gold);font-size:13px;
-  margin-top:18px;font-variant-numeric:tabular-nums
+
+@keyframes moonPulse {
+  0%,100% { opacity:.55; transform:scale(.95); }
+  50% { opacity:1; transform:scale(1.08); }
 }
-.loading-note{
-  color:var(--muted);font-size:10px;
-  line-height:1.8;margin-top:15px
+
+.loading-title {
+  color: var(--gold2);
+  font: 500 17px 'Noto Serif KR',serif;
+  margin: 17px 0 9px;
 }
-.loading-warning{
-  color:#ead9b5;background:rgba(200,169,107,.1);
-  border:1px solid rgba(200,169,107,.3);
-  border-radius:8px;padding:12px;margin-top:17px;
-  font-size:11px;line-height:1.8
+
+.loading-message {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  min-height: 44px;
+}
+
+.loading-time {
+  color: var(--gold);
+  font-size: 13px;
+  margin-top: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading-note {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.loading-warning {
+  color: #ead9b5;
+  background: rgba(200,169,107,.1);
+  border: 1px solid rgba(200,169,107,.3);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 17px;
+  font-size: 11px;
+  line-height: 1.8;
 }
 @media print{
   body{background:white;color:#222}
@@ -196,22 +224,42 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
   header,.hero,.tabs,#inputArea,footer,.actions{display:none!important}
   #result{display:block!important}
 }
+
+/* MINDZIP USER FEEDBACK */
+.feedback-card{margin-top:22px;border:1px solid rgba(200,169,107,.42);background:linear-gradient(145deg,rgba(37,48,65,.98),rgba(20,31,48,.99))}
+.feedback-kicker{font-size:9px;letter-spacing:3px;color:var(--gold);text-align:center}
+.feedback-title{font:500 20px 'Noto Serif KR',serif;color:var(--gold2);text-align:center;margin:9px 0}
+.feedback-intro{font-size:11px;line-height:1.8;color:var(--muted);text-align:center;margin:0 0 18px}
+.feedback-question{margin:17px 0}
+.feedback-question>strong{display:block;color:var(--gold2);font-size:12px;margin-bottom:9px}
+.feedback-options{display:grid;gap:8px}
+.feedback-option{display:flex;align-items:center;gap:8px;border:1px solid #3b4960;border-radius:9px;padding:10px 11px;color:#dce1e8;font-size:12px;cursor:pointer}
+.feedback-option:has(input:checked){border-color:var(--gold);background:rgba(200,169,107,.09);color:var(--gold2)}
+.feedback-option input{width:auto;margin:0;accent-color:var(--gold)}
+.feedback-stars{display:flex;gap:8px;justify-content:space-between}
+.feedback-stars label{flex:1;text-align:center;border:1px solid #3b4960;border-radius:9px;padding:10px 3px;color:var(--muted);font-size:12px;cursor:pointer}
+.feedback-stars label:has(input:checked){background:rgba(200,169,107,.16);border-color:var(--gold);color:var(--gold2)}
+.feedback-stars input{position:absolute;opacity:0;pointer-events:none}
+.feedback-card textarea{width:100%;min-height:76px;resize:vertical;background:#101a2a;border:1px solid #39475d;border-radius:8px;padding:11px;color:var(--text);font:inherit;font-size:12px}
+.feedback-submit{width:100%;margin-top:5px}
+.feedback-thanks{text-align:center;padding:22px 12px;color:var(--gold2);font:500 16px 'Noto Serif KR',serif}
+.feedback-status{font-size:11px;line-height:1.8;color:var(--muted);text-align:center;margin-top:10px}
+@media(max-width:520px){.feedback-card{padding:16px}.feedback-option{padding:9px}}
+
 </style>
 </head>
-
 <body>
 <header>
   <div class="logo">MINDZIP SAJU</div>
   <div class="tag">YOUR DESTINY, YOUR CONNECTION</div>
-  <p>태어난 순간의 기운을 읽고, 나와 두 사람의 관계를 탐색하다</p>
+  <p>태어난 순간의 기운을 읽고, 두 사람의 관계를 탐색하다</p>
 </header>
 
 <main>
 <section class="hero">
   <div class="moon">☾</div>
   <h1>운명과 운명이<br><span class="gold">만나는 곳</span></h1>
-  <p>전통 명리학의 계산 자료와 AI 해석을 결합한<br>
-  프리미엄 개인 사주·연애운·궁합·재회운 리포트</p>
+  <p>전통 명리학의 계산 자료와 AI 해석을 결합한<br>프리미엄 사주·궁합·재회운 리포트</p>
 </section>
 
 <div class="tabs">
@@ -230,30 +278,6 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
       <input id="nameA" maxlength="20" placeholder="예: 나">
     </div>
     <div id="personA"></div>
-  </div>
-
-  <div class="card hidden" id="singleRelationshipCard">
-    <div class="person-head">
-      <h2>02. 나의 현재 연애 상태</h2>
-      <span>MY LOVE STATUS</span>
-    </div>
-    <div class="field">
-      <label>현재 나의 관계 상태는?</label>
-      <div class="pillrow">
-        <label class="pill">
-          <input type="radio" name="singleRelationshipStatus" value="single" checked>
-          솔로
-        </label>
-        <label class="pill">
-          <input type="radio" name="singleRelationshipStatus" value="dating">
-          연애 중
-        </label>
-      </div>
-    </div>
-    <p class="notice">
-      선택한 관계 상태를 바탕으로 개인의 연애 성향과
-      2027년 연애·관계 흐름을 분석합니다.
-    </p>
   </div>
 
   <div class="card" id="personBCard">
@@ -323,12 +347,13 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
     결혼을 고려하기 좋은 시기, 생활 방식의 조화,
     현실적인 관계의 과제를 심층적으로 분석하는 프리미엄 콘텐츠입니다.
   </p>
-  <div class="notice">현재 준비 중인 서비스입니다. 정식 출시 후 이용할 수 있습니다.</div>
+  <div class="notice">
+    현재 준비 중인 서비스입니다. 정식 출시 후 이용할 수 있습니다.
+  </div>
   <button class="secondary" type="button" disabled style="width:100%;margin-top:14px;">
     🔒 출시 예정
   </button>
 </section>
-
 <section id="result" class="hidden" aria-live="polite"></section>
 </main>
 
@@ -342,6 +367,7 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
 
 <script>
+/* 기존 LOVE MATCH 프로젝트 설정 재사용 */
 const firebaseConfig = {
   apiKey: "AIzaSyBONtnYbivJSOYp34OowxctH6CT3QOceLs",
   authDomain: "love-match-eb969.firebaseapp.com",
@@ -354,6 +380,7 @@ const firebaseConfig = {
 
 const FUNCTIONS_REGION = "asia-southeast1";
 let mode = "couple";
+
 const $ = id => document.getElementById(id);
 
 function personForm(target) {
@@ -361,24 +388,38 @@ function personForm(target) {
     <div class="field">
       <label>성별 (대운 계산 참고)</label>
       <div class="pillrow">
-        <label class="pill"><input type="radio" name="${target}gender" value="female" checked> 여성</label>
-        <label class="pill"><input type="radio" name="${target}gender" value="male"> 남성</label>
+        <label class="pill">
+          <input type="radio" name="${target}gender" value="female" checked> 여성
+        </label>
+        <label class="pill">
+          <input type="radio" name="${target}gender" value="male"> 남성
+        </label>
       </div>
     </div>
+
     <div class="field">
       <label>생년월일 달력</label>
       <div class="pillrow">
-        <label class="pill"><input type="radio" name="${target}calendar" value="solar" checked> 양력</label>
-        <label class="pill"><input type="radio" name="${target}calendar" value="lunar"> 음력</label>
+        <label class="pill">
+          <input type="radio" name="${target}calendar" value="solar" checked> 양력
+        </label>
+        <label class="pill">
+          <input type="radio" name="${target}calendar" value="lunar"> 음력
+        </label>
       </div>
     </div>
+
     <div class="field">
       <label for="${target}date">생년월일</label>
       <input type="date" id="${target}date" min="1800-01-01" max="2300-12-31">
     </div>
+
     <div class="field hidden" id="${target}leapWrap">
-      <label class="pill"><input type="checkbox" id="${target}leap"> 윤달에 태어났어요</label>
+      <label class="pill">
+        <input type="checkbox" id="${target}leap"> 윤달에 태어났어요
+      </label>
     </div>
+
     <div class="field">
       <label for="${target}hour">태어난 시간</label>
       <select id="${target}hour">
@@ -405,6 +446,7 @@ function personForm(target) {
       const lunar = document.querySelector(
         `input[name="${target}calendar"]:checked`
       ).value === "lunar";
+
       $(target + "leapWrap").classList.toggle("hidden", !lunar);
     });
   });
@@ -417,25 +459,30 @@ function updateRelationshipFields() {
   const status = document.querySelector(
     'input[name="relationshipStatus"]:checked'
   ).value;
-  $("breakupDateWrap").classList.toggle("hidden", status !== "separated");
+
+  $("breakupDateWrap").classList.toggle(
+    "hidden",
+    status !== "separated"
+  );
 }
 
 document.querySelectorAll('input[name="relationshipStatus"]').forEach(el => {
   el.addEventListener("change", updateRelationshipFields);
 });
+
 updateRelationshipFields();
 
 function setMode(next) {
   mode = next;
+
   $("coupleTab").classList.toggle("active", next === "couple");
   $("singleTab").classList.toggle("active", next === "single");
   $("personBCard").classList.toggle("hidden", next === "single");
   $("relationshipCard").classList.toggle("hidden", next === "single");
-  $("singleRelationshipCard").classList.toggle("hidden", next !== "single");
 
   $("analyzeBtn").textContent = next === "couple"
     ? "두 사람의 프리미엄 궁합·재회운 분석하기 ✦"
-    : "나의 사주·연애운 심층 분석하기 ✦";
+    : "나의 사주 심층 분석하기 ✦";
 
   $("result").classList.add("hidden");
 }
@@ -445,23 +492,37 @@ $("singleTab").addEventListener("click", () => setMode("single"));
 
 function getPerson(target, defaultName) {
   const date = $(target + "date").value;
-  if (!date) throw new Error(defaultName + "의 생년월일을 입력해 주세요.");
+
+  if (!date) {
+    throw new Error(defaultName + "의 생년월일을 입력해 주세요.");
+  }
 
   const [year, month, day] = date.split("-").map(Number);
+
   const calendar = document.querySelector(
     `input[name="${target}calendar"]:checked`
   ).value;
+
   const gender = document.querySelector(
     `input[name="${target}gender"]:checked`
   ).value;
+
   const hourValue = $(target + "hour").value;
 
   return {
     name: ($(
       target === "personA" ? "nameA" : "nameB"
     ).value.trim() || defaultName).slice(0, 20),
-    year, month, day, gender, calendar,
-    isLeapMonth: calendar === "lunar" && $(target + "leap").checked,
+
+    year,
+    month,
+    day,
+    gender,
+    calendar,
+
+    isLeapMonth:
+      calendar === "lunar" && $(target + "leap").checked,
+
     hourKnown: hourValue !== "",
     hour: hourValue === "" ? 12 : Number(hourValue),
     minute: 0
@@ -470,15 +531,16 @@ function getPerson(target, defaultName) {
 
 function getRelationshipContext() {
   if (mode === "single") {
-    const status = document.querySelector(
-      'input[name="singleRelationshipStatus"]:checked'
-    ).value;
-    return { status, breakupDate: null };
+    return {
+      status: "single",
+      breakupDate: null
+    };
   }
 
   const status = document.querySelector(
     'input[name="relationshipStatus"]:checked'
   ).value;
+
   const breakupDate = $("breakupDate").value;
 
   if (status === "separated" && !breakupDate) {
@@ -493,8 +555,11 @@ function getRelationshipContext() {
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   }[ch]));
 }
 
@@ -502,6 +567,7 @@ function renderList(items) {
   if (!Array.isArray(items) || !items.length) {
     return "<p>해당 항목은 추가 해석이 필요합니다.</p>";
   }
+
   return "<ul>" + items.map(x =>
     `<li>${escapeHTML(x)}</li>`
   ).join("") + "</ul>";
@@ -510,8 +576,10 @@ function renderList(items) {
 function renderPerson(person, label) {
   const p = person.pillars || {};
   const keys = [
-    ["year", "년주"], ["month", "월주"],
-    ["day", "일주"], ["hour", "시주"]
+    ["year", "년주"],
+    ["month", "월주"],
+    ["day", "일주"],
+    ["hour", "시주"]
   ];
 
   return `
@@ -520,12 +588,16 @@ function renderPerson(person, label) {
       <div class="pillar-grid">
         ${keys.map(([k, title]) => {
           const val = k === "hour" && !person.hourKnown
-            ? "미상" : (p[k] || "미상");
+            ? "미상"
+            : (p[k] || "미상");
+
           return `
             <div class="pillar">
               <small>${title}</small>
               <strong>${escapeHTML(val)}</strong>
-              <em>${k === "hour" && !person.hourKnown ? "시간 미상" : "천간·지지"}</em>
+              <em>${k === "hour" && !person.hourKnown
+                ? "시간 미상"
+                : "천간·지지"}</em>
             </div>
           `;
         }).join("")}
@@ -543,45 +615,33 @@ function renderYearlyFlow(items) {
 
   return `
     <h3 class="subheading">2026–2030 연도별 관계 흐름</h3>
-    <p class="desc">각 연도의 간지와 두 사람의 원국을 바탕으로 살펴본 상징적 해석입니다.</p>
+    <p class="desc">
+      각 연도의 간지와 두 사람의 원국을 바탕으로 살펴본 상징적 해석입니다.
+    </p>
+
     ${items.map(item => `
       <article class="year-card">
         <div class="year-title">
           <strong>${escapeHTML(item.year)}년</strong>
           <span>${escapeHTML(item.ganji || "")}</span>
         </div>
-        <h4>올해의 핵심 주제</h4><p>${escapeHTML(item.theme)}</p>
-        <h4>관계 흐름</h4><p>${escapeHTML(item.relationshipFlow)}</p>
-        <h4>재회 관점</h4><p>${escapeHTML(item.reunionConsideration)}</p>
-        <h4>주의할 점</h4><p>${escapeHTML(item.caution)}</p>
-        <h4>현실적인 조언</h4><p>${escapeHTML(item.advice)}</p>
+
+        <h4>올해의 핵심 주제</h4>
+        <p>${escapeHTML(item.theme)}</p>
+
+        <h4>관계 흐름</h4>
+        <p>${escapeHTML(item.relationshipFlow)}</p>
+
+        <h4>재회 관점</h4>
+        <p>${escapeHTML(item.reunionConsideration)}</p>
+
+        <h4>주의할 점</h4>
+        <p>${escapeHTML(item.caution)}</p>
+
+        <h4>현실적인 조언</h4>
+        <p>${escapeHTML(item.advice)}</p>
       </article>
     `).join("")}
-  `;
-}
-
-function renderMonthlyLoveFlow(items) {
-  if (!Array.isArray(items) || !items.length) return "";
-
-  return `
-    <h3 class="subheading">2027년 월별 연애운</h3>
-    <p class="desc">
-      개인의 사주 원국과 2027년 연도 흐름을 참고한
-      월별 관계 주제와 실천 조언입니다.
-    </p>
-    ${items.slice().sort((a, b) => Number(a.month) - Number(b.month))
-      .map(item => `
-        <article class="year-card">
-          <div class="year-title">
-            <strong>${escapeHTML(item.month)}월</strong>
-            <span>${escapeHTML(item.theme)}</span>
-          </div>
-          <h4>이달의 관계 흐름</h4>
-          <p>${escapeHTML(item.flow)}</p>
-          <h4>이달의 조언</h4>
-          <p>${escapeHTML(item.advice)}</p>
-        </article>
-      `).join("")}
   `;
 }
 
@@ -602,33 +662,17 @@ function renderReport(data) {
       </h2>
       <p class="desc">${escapeHTML(r.headline || "")}</p>
       <div class="score-label">
-        ${escapeHTML(mode === "couple"
-          ? (r.relationshipType || "두 사람의 관계")
-          : "PERSONAL SAJU & LOVE REPORT")}
+        ${escapeHTML(r.relationshipType || "관계의 특징을 살펴보세요")}
       </div>
     </div>
+
     <div class="card">
       ${renderPerson(a, a.name || "나")}
       ${b ? renderPerson(b, b.name) : ""}
     </div>
   `;
 
-  if (mode === "single") {
-    const statusText = data.relationshipContext?.status === "dating"
-      ? "현재 연애 중" : "현재 솔로";
-
-    html += `
-      <div class="card">
-        <section class="report-section">
-          <h3>나의 현재 관계 상태</h3>
-          <p>${statusText}</p>
-          <p class="desc">
-            선택한 상태를 기준으로 개인의 연애 성향과 관계 흐름을 해석했습니다.
-          </p>
-        </section>
-      </div>
-    `;
-  } else {
+  if (mode === "couple") {
     const context = data.relationshipContext || {};
     const statusText = {
       separated: "현재 헤어진 상태",
@@ -661,26 +705,19 @@ function renderReport(data) {
     ["재회에 관한 심층 분석", r.reunionAnalysis],
     ["다시 만났을 때의 관계", r.postReunion]
   ] : [
-    ["타고난 기질과 성격", r.personality || r.overall],
-    ["재물운과 소비 성향", r.money],
-    ["직업·진로와 일의 방향", r.career],
-    ["대인관계와 사회적 관계", r.socialRelations],
-    ["감정 표현과 소통 방식", r.communication],
-    ["일상과 생활의 특징", r.dailyLife],
-    ["나의 연애운 전체 흐름", r.loveOverview],
-    ["타고난 연애 성향", r.loveStyle],
-    ["나와 조화를 이루기 좋은 상대", r.idealPartner],
-    ["새로운 인연과 관계의 흐름", r.meetingFlow],
-    ["관계에서 발휘되는 강점", r.relationshipStrengths],
-    ["연애에서 살펴볼 부분", r.relationshipChallenges],
-    ["나의 강점과 잠재력", renderList(r.strengths)]
+    ["타고난 기질의 큰 흐름", r.overall],
+    ["강점과 활용", renderList(r.strengths)],
+    ["관계와 소통", r.communication],
+    ["일과 생활에서의 성향", r.dailyLife]
   ];
 
   html += `<div class="card">`;
 
   sections.forEach(([title, body]) => {
     if (!body) return;
+
     const isList = typeof body === "string" && body.startsWith("<ul>");
+
     html += `
       <section class="report-section">
         <h3>${title}</h3>
@@ -696,16 +733,16 @@ function renderReport(data) {
         ${renderList(r.reunionConditions)}
       </section>
     `;
+
     html += renderYearlyFlow(r.yearlyFlow);
-  } else {
-    html += renderMonthlyLoveFlow(r.monthlyLoveFlow);
   }
 
   html += `
       <section class="report-section">
-        <h3>실천 조언</h3>
+        <h3>관계를 위한 실천 조언</h3>
         ${renderList(r.advice)}
       </section>
+
       <section class="report-section">
         <h3>해석 시 유의할 점</h3>
         ${renderList(r.cautions)}
@@ -728,32 +765,215 @@ function renderReport(data) {
         ${escapeHTML(r.basisNote || "전통 명리학의 상징 체계를 활용한 참고 콘텐츠입니다.")}
       </p>
     </div>
+
     <div class="actions">
       <button class="secondary" id="printBtn">결과 인쇄</button>
       <button class="secondary" id="againBtn">다시 분석</button>
     </div>
+
+    <section id="feedbackArea" class="card feedback-card" aria-live="polite">
+      <div class="feedback-status">피드백 설문을 불러오고 있습니다...</div>
+    </section>
   `;
 
   $("result").innerHTML = html;
+
   $("printBtn").addEventListener("click", () => window.print());
+
   $("againBtn").addEventListener("click", () => {
     $("result").classList.add("hidden");
     $("inputArea").scrollIntoView({ behavior: "smooth" });
   });
+
+  loadFeedbackSurvey(data.mode || mode);
 }
+
+const FEEDBACK_OPTIONS = {
+  satisfaction: ["1", "2", "3", "4", "5"],
+  best: ["personalized", "love", "timing", "design", "interesting", "none"],
+  weak: ["generic", "too_long", "unconvincing", "insufficient", "usability", "none"],
+  interested: ["love_2027", "reunion", "marriage", "compatibility", "wealth_job", "deep_analysis", "none"],
+  payment: ["willing", "reasonable", "free_only", "no"]
+};
+
+const FEEDBACK_LABELS = {
+  best: {
+    personalized: "나에 대한 구체적인 분석",
+    love: "연애운 및 궁합 분석",
+    timing: "미래와 시기에 대한 풀이",
+    design: "디자인과 분위기",
+    interesting: "생각보다 재미있고 흥미로웠음",
+    none: "특별히 만족스러운 점이 없음"
+  },
+  weak: {
+    generic: "풀이가 너무 일반적임",
+    too_long: "내용이 길거나 복잡함",
+    unconvincing: "정확하다는 느낌이 부족함",
+    insufficient: "원하는 정보가 부족함",
+    usability: "사용하기 불편함",
+    none: "없음"
+  },
+  interested: {
+    love_2027: "2027년 연애운",
+    reunion: "재회 가능성과 재회 시기",
+    marriage: "미래 배우자와 결혼운",
+    compatibility: "상대방과의 상세 궁합",
+    wealth_job: "재물운과 직업운",
+    deep_analysis: "내 사주에 대한 심층 분석",
+    none: "특별히 더 알고 싶은 내용 없음"
+  },
+  payment: {
+    willing: "기꺼이 결제할 의향이 있음",
+    reasonable: "가격이 합리적이면 이용",
+    free_only: "무료일 때만 이용",
+    no: "이용할 생각이 없음"
+  }
+};
+
+function feedbackRadioGroup(name, options, labels) {
+  return `<div class="feedback-options">${options.map((value, index) => `
+    <label class="feedback-option">
+      <input type="radio" name="${name}" value="${value}" ${index === 0 ? "" : ""}>
+      <span>${labels[value]}</span>
+    </label>
+  `).join("")}</div>`;
+}
+
+function renderFeedbackForm(analysisMode) {
+  const best = FEEDBACK_LABELS.best;
+  const weak = FEEDBACK_LABELS.weak;
+  const interested = FEEDBACK_LABELS.interested;
+  const payment = FEEDBACK_LABELS.payment;
+
+  $("feedbackArea").innerHTML = `
+    <div class="feedback-kicker">MINDZIP USER REVIEW</div>
+    <h3 class="feedback-title">당신의 사주 분석은 어떠셨나요?</h3>
+    <p class="feedback-intro">더 나은 마인드집을 만들기 위해 솔직한 의견을 들려주세요.<br>응답은 익명 통계 및 서비스 개선 목적으로만 사용됩니다.</p>
+
+    <form id="feedbackForm">
+      <div class="feedback-question">
+        <strong>1. 전체적인 만족도는 어떠셨나요?</strong>
+        <div class="feedback-stars">
+          ${[1,2,3,4,5].map(n=>`<label><input type="radio" name="satisfaction" value="${n}" required><span>${n}점</span></label>`).join("")}
+        </div>
+      </div>
+      <div class="feedback-question">
+        <strong>2. 가장 만족스러웠던 부분은 무엇인가요?</strong>
+        ${feedbackRadioGroup("best", FEEDBACK_OPTIONS.best, best)}
+      </div>
+      <div class="feedback-question">
+        <strong>3. 가장 아쉬웠던 부분은 무엇인가요?</strong>
+        ${feedbackRadioGroup("weak", FEEDBACK_OPTIONS.weak, weak)}
+      </div>
+      <div class="feedback-question">
+        <strong>4. 어떤 내용을 더 자세히 알고 싶으신가요?</strong>
+        ${feedbackRadioGroup("interested", FEEDBACK_OPTIONS.interested, interested)}
+      </div>
+      <div class="feedback-question">
+        <strong>5. 이 서비스가 유료라면 이용할 의향이 있나요?</strong>
+        ${feedbackRadioGroup("payment", FEEDBACK_OPTIONS.payment, payment)}
+      </div>
+      <div class="feedback-question">
+        <strong>6. 추가로 전하고 싶은 의견이 있다면 적어주세요. (선택)</strong>
+        <textarea id="feedbackComment" maxlength="300" placeholder="좋았던 점이나 개선했으면 하는 점을 자유롭게 적어주세요."></textarea>
+      </div>
+      <button class="primary feedback-submit" id="feedbackSubmit" type="submit">소중한 의견 보내기</button>
+      <p class="notice">출생 정보, 이름, 사주 분석 결과는 설문 응답과 함께 저장하지 않습니다. 한 Firebase 익명 계정당 한 번만 참여할 수 있습니다.</p>
+      <div id="feedbackMessage" class="feedback-status" role="status"></div>
+    </form>
+  `;
+
+  $("feedbackForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const get = name => form.querySelector(`input[name="${name}"]:checked`)?.value || "";
+    const payload = {
+      mode: analysisMode,
+      satisfaction: Number(get("satisfaction")),
+      best: get("best"),
+      weak: get("weak"),
+      interested: get("interested"),
+      payment: get("payment"),
+      comment: $("feedbackComment").value.trim()
+    };
+
+    if (!payload.satisfaction || !payload.best || !payload.weak || !payload.interested || !payload.payment) {
+      $("feedbackMessage").textContent = "모든 필수 문항에 답해 주세요.";
+      return;
+    }
+
+    const submit = $("feedbackSubmit");
+    submit.disabled = true;
+    submit.textContent = "의견을 안전하게 저장하고 있습니다...";
+    $("feedbackMessage").textContent = "";
+
+    try {
+      const callable = firebase.app().functions(FUNCTIONS_REGION).httpsCallable("submitSajuFeedback");
+      await callable(payload);
+      $("feedbackArea").innerHTML = `<div class="feedback-thanks">소중한 의견을 보내주셔서 감사합니다. ✦<div class="feedback-status">여러분의 의견은 마인드집을 개선하는 데 사용됩니다.</div></div>`;
+    } catch (error) {
+      console.error("MINDZIP feedback submit error:", error);
+      if (error.code === "functions/already-exists") {
+        $("feedbackArea").innerHTML = `<div class="feedback-thanks">이미 소중한 의견을 보내주셨어요. 감사합니다. ✦</div>`;
+      } else {
+        submit.disabled = false;
+        submit.textContent = "다시 제출하기";
+        $("feedbackMessage").textContent = "저장하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.";
+      }
+    }
+  });
+}
+
+async function loadFeedbackSurvey(analysisMode) {
+  const area = $("feedbackArea");
+  if (!area) return;
+
+  try {
+    const auth = firebase.auth();
+    if (!auth.currentUser) {
+      area.classList.add("hidden");
+      return;
+    }
+
+    const callable = firebase.app().functions(FUNCTIONS_REGION).httpsCallable("getSajuFeedbackStatus");
+    const response = await callable();
+
+    // 렌더링 중 새 결과 페이지로 이동한 경우에는 이전 요청을 무시합니다.
+    if (!$("feedbackArea")) return;
+    if (response.data?.submitted) {
+      area.classList.add("hidden");
+      return;
+    }
+
+    area.classList.remove("hidden");
+    renderFeedbackForm(analysisMode);
+  } catch (error) {
+    console.error("MINDZIP feedback status error:", error);
+    area.innerHTML = `<div class="feedback-status">피드백 설문을 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 확인해 주세요.</div>`;
+  }
+}
+
 
 async function analyze() {
   const btn = $("analyzeBtn");
   const result = $("result");
+
   let timer = null;
   let startedAt = null;
+
+  // 먼저 입력값을 확인해 잘못된 요청으로 로딩이 시작되지 않게 합니다.
   let people;
   let relationshipContext;
 
   try {
     people = [getPerson("personA", "나")];
-    if (mode === "couple") people.push(getPerson("personB", "상대방"));
+
+    if (mode === "couple") {
+      people.push(getPerson("personB", "상대방"));
+    }
+
     relationshipContext = getRelationshipContext();
+
   } catch (err) {
     result.classList.remove("hidden");
     result.innerHTML = `
@@ -767,23 +987,31 @@ async function analyze() {
 
   btn.disabled = true;
   btn.textContent = "AI 심층 분석을 준비하고 있습니다...";
+
   result.classList.remove("hidden");
 
   result.innerHTML = `
     <div class="card">
       <div class="loading-box">
         <div class="loading-moon">☾</div>
-        <div class="loading-title">MINDZIP PREMIUM ANALYSIS</div>
+
+        <div class="loading-title">
+          MINDZIP PREMIUM ANALYSIS
+        </div>
+
         <div id="loadingMessage" class="loading-message">
           출생 정보를 확인하고 분석을 준비하고 있습니다.
         </div>
+
         <div class="loading-time">
           분석 경과 시간 <strong id="loadingSeconds">0</strong>초
         </div>
+
         <div class="loading-note">
           일반적으로 약 20~60초 정도 소요될 수 있습니다.<br>
           분석 내용과 서버 상황에 따라 더 오래 걸릴 수 있습니다.
         </div>
+
         <div id="loadingWarning" class="loading-warning hidden">
           분석이 평소보다 오래 걸리고 있습니다.<br>
           결과를 생성하고 있으니 잠시만 기다려 주세요.
@@ -796,30 +1024,36 @@ async function analyze() {
 
   function updateLoading() {
     const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+
     const seconds = $("loadingSeconds");
     const message = $("loadingMessage");
     const warning = $("loadingWarning");
 
-    if (seconds) seconds.textContent = elapsed;
+    if (seconds) {
+      seconds.textContent = elapsed;
+    }
+
     if (!message) return;
 
     if (elapsed < 5) {
-      message.textContent = "출생 정보를 확인하고 만세력 계산을 준비하고 있습니다.";
+      message.textContent =
+        "출생 정보를 확인하고 만세력 계산을 준비하고 있습니다.";
     } else if (elapsed < 15) {
-      message.textContent = mode === "couple"
-        ? "두 사람의 사주 원국과 오행의 관계를 살펴보고 있습니다."
-        : "나의 사주 원국과 오행의 특징을 살펴보고 있습니다.";
+      message.textContent =
+        "두 사람의 사주 원국과 오행의 관계를 살펴보고 있습니다.";
     } else if (elapsed < 40) {
-      message.textContent = mode === "couple"
-        ? "AI가 궁합과 감정 패턴을 심층적으로 분석하고 있습니다."
-        : "AI가 성향과 재물운, 직업운, 연애 성향을 분석하고 있습니다.";
+      message.textContent =
+        "AI가 궁합과 감정 패턴을 심층적으로 분석하고 있습니다.";
     } else if (elapsed < 60) {
-      message.textContent = mode === "couple"
-        ? "2026~2030년의 관계 흐름과 재회에 관한 내용을 정리하고 있습니다."
-        : "2027년 월별 연애운과 개인의 삶의 흐름을 정리하고 있습니다.";
+      message.textContent =
+        "2026~2030년의 관계 흐름과 재회에 관한 내용을 정리하고 있습니다.";
     } else {
-      message.textContent = "분석 결과를 생성하고 있습니다. 조금만 더 기다려 주세요.";
-      if (warning) warning.classList.remove("hidden");
+      message.textContent =
+        "분석 결과를 생성하고 있습니다. 조금만 더 기다려 주세요.";
+
+      if (warning) {
+        warning.classList.remove("hidden");
+      }
     }
   }
 
@@ -827,14 +1061,21 @@ async function analyze() {
   timer = setInterval(updateLoading, 1000);
 
   try {
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
 
     const auth = firebase.auth();
-    if (!auth.currentUser) await auth.signInAnonymously();
+
+    if (!auth.currentUser) {
+      await auth.signInAnonymously();
+    }
 
     const callable = firebase.app()
       .functions(FUNCTIONS_REGION)
-      .httpsCallable("generateSajuReport", { timeout: 120000 });
+      .httpsCallable("generateSajuReport", {
+        timeout: 120000
+      });
 
     const response = await callable({
       mode,
@@ -843,23 +1084,35 @@ async function analyze() {
     });
 
     renderReport(response.data);
-    result.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    result.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
 
   } catch (err) {
     console.error("MINDZIP SAJU 분석 오류:", err);
+
     let message = err.message || "분석 중 오류가 발생했습니다.";
 
     if (err.code === "functions/unauthenticated") {
-      message = "익명 인증이 필요합니다. Firebase Authentication에서 익명 로그인을 활성화해 주세요.";
+      message =
+        "익명 인증이 필요합니다. Firebase Authentication에서 익명 로그인을 활성화해 주세요.";
     }
+
     if (err.code === "functions/resource-exhausted") {
-      message = "오늘 사용할 수 있는 분석 횟수를 초과했습니다. 내일 다시 이용해 주세요.";
+      message =
+        "오늘 사용할 수 있는 분석 횟수를 초과했습니다. 내일 다시 이용해 주세요.";
     }
+
     if (err.code === "functions/not-found") {
-      message = "Cloud Function을 찾을 수 없습니다. 함수 이름과 배포 리전을 확인해 주세요.";
+      message =
+        "Cloud Function을 찾을 수 없습니다. 함수 이름과 배포 리전을 확인해 주세요.";
     }
+
     if (err.code === "functions/deadline-exceeded") {
-      message = "분석 시간이 너무 길어 요청이 종료되었습니다. 잠시 후 다시 시도해 주세요.";
+      message =
+        "분석 시간이 너무 길어 요청이 종료되었습니다. 잠시 후 다시 시도해 주세요.";
     }
 
     result.innerHTML = `
@@ -877,13 +1130,18 @@ async function analyze() {
     `;
 
   } finally {
-    if (timer) clearInterval(timer);
+    if (timer) {
+      clearInterval(timer);
+    }
+
     btn.disabled = false;
+
     btn.textContent = mode === "couple"
       ? "두 사람의 프리미엄 궁합·재회운 분석하기 ✦"
-      : "나의 사주·연애운 심층 분석하기 ✦";
+      : "나의 사주 심층 분석하기 ✦";
   }
 }
+
 
 $("analyzeBtn").addEventListener("click", analyze);
 </script>
