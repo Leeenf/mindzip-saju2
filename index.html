@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -8,6 +7,7 @@
 <title>MINDZIP SAJU | 운명과 운명이 만나는 곳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --bg:#101827;--panel:#192438;--gold:#c8a96b;
@@ -131,98 +131,53 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
   h1{font-size:23px}
   .pillar strong{font-size:18px}
 }
-  /* MINDZIP SAJU 추가 기능 */
-.marriage-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(200,169,107,.4);
-  background: linear-gradient(135deg,#202c40,#111d30);
-}
 
-.marriage-card .coming-soon {
-  display: inline-block;
-  color: var(--gold);
-  border: 1px solid rgba(200,169,107,.45);
-  border-radius: 20px;
-  padding: 5px 11px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+/* MINDZIP SAJU 추가 기능 */
+.marriage-card{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(200,169,107,.4);
+  background:linear-gradient(135deg,#202c40,#111d30)
 }
-
-.marriage-card h2 {
-  color: var(--gold2);
+.marriage-card .coming-soon{
+  display:inline-block;color:var(--gold);
+  border:1px solid rgba(200,169,107,.45);
+  border-radius:20px;padding:5px 11px;
+  font-size:9px;letter-spacing:2px;margin-bottom:12px
 }
-
-.marriage-lock {
-  font-size: 28px;
-  margin-bottom: 10px;
+.marriage-card h2{color:var(--gold2)}
+.marriage-lock{font-size:28px;margin-bottom:10px}
+.marriage-card .secondary{opacity:.55;cursor:not-allowed}
+.loading-box{text-align:center;padding:30px 16px}
+.loading-moon{
+  font-size:38px;color:var(--gold);
+  animation:moonPulse 1.8s ease-in-out infinite
 }
-
-.marriage-card .secondary {
-  opacity: .55;
-  cursor: not-allowed;
+@keyframes moonPulse{
+  0%,100%{opacity:.55;transform:scale(.95)}
+  50%{opacity:1;transform:scale(1.08)}
 }
-
-.loading-box {
-  text-align: center;
-  padding: 30px 16px;
+.loading-title{
+  color:var(--gold2);
+  font:500 17px 'Noto Serif KR',serif;
+  margin:17px 0 9px
 }
-
-.loading-moon {
-  font-size: 38px;
-  color: var(--gold);
-  animation: moonPulse 1.8s ease-in-out infinite;
+.loading-message{
+  color:var(--muted);font-size:12px;
+  line-height:1.9;min-height:44px
 }
-
-@keyframes moonPulse {
-  0%,100% { opacity:.55; transform:scale(.95); }
-  50% { opacity:1; transform:scale(1.08); }
+.loading-time{
+  color:var(--gold);font-size:13px;
+  margin-top:18px;font-variant-numeric:tabular-nums
 }
-
-.loading-title {
-  color: var(--gold2);
-  font: 500 17px 'Noto Serif KR',serif;
-  margin: 17px 0 9px;
+.loading-note{
+  color:var(--muted);font-size:10px;
+  line-height:1.8;margin-top:15px
 }
-
-.loading-message {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-  min-height: 44px;
-}
-
-.loading-time {
-  color: var(--gold);
-  font-size: 13px;
-  margin-top: 18px;
-  font-variant-numeric: tabular-nums;
-}
-
-.loading-note {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.8;
-  margin-top: 15px;
-}
-
-.loading-warning {
-  color: #ead9b5;
-  background: rgba(200,169,107,.1);
-  border: 1px solid rgba(200,169,107,.3);
-  border-radius: 8px;
-  padding: 12px;
-  margin-top: 17px;
-  font-size: 11px;
-  line-height: 1.8;
-}
-@media print{
-  body{background:white;color:#222}
-  .card,.year-card{background:white;color:#222;box-shadow:none}
-  .report-section p,.report-section li,.year-card p{color:#333}
-  header,.hero,.tabs,#inputArea,footer,.actions{display:none!important}
-  #result{display:block!important}
+.loading-warning{
+  color:#ead9b5;background:rgba(200,169,107,.1);
+  border:1px solid rgba(200,169,107,.3);
+  border-radius:8px;padding:12px;margin-top:17px;
+  font-size:11px;line-height:1.8
 }
 
 /* MINDZIP USER FEEDBACK */
@@ -246,20 +201,72 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
 .feedback-status{font-size:11px;line-height:1.8;color:var(--muted);text-align:center;margin-top:10px}
 @media(max-width:520px){.feedback-card{padding:16px}.feedback-option{padding:9px}}
 
+/* 결과 리포트 페이지 전환 */
+.report-navigation{margin:18px 0 14px;padding:14px;border:1px solid var(--line);border-radius:13px;background:rgba(16,26,42,.72)}
+.report-navigation-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.report-navigation-top strong{font:500 14px 'Noto Serif KR',serif;color:var(--gold2)}
+.report-page-count{font-size:11px;color:var(--muted);white-space:nowrap}
+.report-progress{height:4px;border-radius:10px;background:#303d51;overflow:hidden;margin-bottom:12px}
+.report-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#b58d4c,#ead6a5);transition:width .25s ease}
+.report-page-nav{display:flex;gap:7px;overflow-x:auto;padding:1px 0 8px;scrollbar-width:thin}
+.report-page-nav button{flex:0 0 auto;border:1px solid #3b4960;background:#101a2a;color:var(--muted);border-radius:20px;padding:8px 11px;font-size:11px;white-space:nowrap}
+.report-page-nav button.active{border-color:var(--gold);background:rgba(200,169,107,.13);color:var(--gold2)}
+.report-page{display:none}
+.report-page.active{display:block}
+.report-page-heading{padding:6px 2px 15px}
+.report-page-heading .eyebrow{font-size:9px;letter-spacing:2px;color:var(--gold)}
+.report-page-heading h3{font:500 21px 'Noto Serif KR',serif;color:var(--gold2);margin:7px 0}
+.report-page-heading p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+.report-page-content>.card{margin-bottom:0}
+.report-page-footer{display:flex;gap:8px;justify-content:space-between;margin:14px 0 4px}
+.report-page-footer button{flex:1;min-width:0}
+.report-page-footer button:disabled{opacity:.35;cursor:not-allowed}
+.report-page .year-card summary{cursor:pointer;list-style:none}
+.report-page .year-card summary::-webkit-details-marker{display:none}
+.report-page .year-card summary:after{content:"＋";float:right;color:var(--gold);font-size:13px}
+.report-page .year-card[open] summary:after{content:"－"}
+.report-page .year-card summary .year-title{margin:0;border:0;padding:0}
+.report-page .year-card[open] summary{border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:12px}
+#personA,#personB,.field{min-width:0}
+input,select{min-width:0;max-width:100%}
+input[type="date"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:520px){
+  .report-navigation{padding:11px}
+  .report-page-heading h3{font-size:19px}
+  .report-page-footer{position:sticky;bottom:8px;background:rgba(16,24,39,.94);padding:7px;border:1px solid var(--line);border-radius:10px;z-index:3}
+}
+@media print{
+  .report-navigation,.report-page-footer{display:none!important}
+  .report-page{display:block!important;page-break-after:always;break-after:page}
+  .report-page:last-of-type{page-break-after:auto;break-after:auto}
+  #feedbackArea{display:none!important}
+  #reportPages .report-page:last-child{display:none!important}
+  .report-page .year-card{break-inside:avoid}
+}
+
+@media print{
+  body{background:white;color:#222}
+  .card,.year-card{background:white;color:#222;box-shadow:none}
+  .report-section p,.report-section li,.year-card p{color:#333}
+  header,.hero,.tabs,#inputArea,footer,.actions{display:none!important}
+  #result{display:block!important}
+}
 </style>
 </head>
+
 <body>
 <header>
   <div class="logo">MINDZIP SAJU</div>
   <div class="tag">YOUR DESTINY, YOUR CONNECTION</div>
-  <p>태어난 순간의 기운을 읽고, 두 사람의 관계를 탐색하다</p>
+  <p>태어난 순간의 기운을 읽고, 나와 두 사람의 관계를 탐색하다</p>
 </header>
 
 <main>
 <section class="hero">
   <div class="moon">☾</div>
   <h1>운명과 운명이<br><span class="gold">만나는 곳</span></h1>
-  <p>전통 명리학의 계산 자료와 AI 해석을 결합한<br>프리미엄 사주·궁합·재회운 리포트</p>
+  <p>전통 명리학의 계산 자료와 AI 해석을 결합한<br>
+  프리미엄 개인 사주·연애운·궁합·재회운 리포트</p>
 </section>
 
 <div class="tabs">
@@ -278,6 +285,30 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
       <input id="nameA" maxlength="20" placeholder="예: 나">
     </div>
     <div id="personA"></div>
+  </div>
+
+  <div class="card hidden" id="singleRelationshipCard">
+    <div class="person-head">
+      <h2>02. 나의 현재 연애 상태</h2>
+      <span>MY LOVE STATUS</span>
+    </div>
+    <div class="field">
+      <label>현재 나의 관계 상태는?</label>
+      <div class="pillrow">
+        <label class="pill">
+          <input type="radio" name="singleRelationshipStatus" value="single" checked>
+          솔로
+        </label>
+        <label class="pill">
+          <input type="radio" name="singleRelationshipStatus" value="dating">
+          연애 중
+        </label>
+      </div>
+    </div>
+    <p class="notice">
+      선택한 관계 상태를 바탕으로 개인의 연애 성향과
+      2027년 연애·관계 흐름을 분석합니다.
+    </p>
   </div>
 
   <div class="card" id="personBCard">
@@ -347,13 +378,12 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
     결혼을 고려하기 좋은 시기, 생활 방식의 조화,
     현실적인 관계의 과제를 심층적으로 분석하는 프리미엄 콘텐츠입니다.
   </p>
-  <div class="notice">
-    현재 준비 중인 서비스입니다. 정식 출시 후 이용할 수 있습니다.
-  </div>
+  <div class="notice">현재 준비 중인 서비스입니다. 정식 출시 후 이용할 수 있습니다.</div>
   <button class="secondary" type="button" disabled style="width:100%;margin-top:14px;">
     🔒 출시 예정
   </button>
 </section>
+
 <section id="result" class="hidden" aria-live="polite"></section>
 </main>
 
@@ -367,7 +397,6 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
 
 <script>
-/* 기존 LOVE MATCH 프로젝트 설정 재사용 */
 const firebaseConfig = {
   apiKey: "AIzaSyBONtnYbivJSOYp34OowxctH6CT3QOceLs",
   authDomain: "love-match-eb969.firebaseapp.com",
@@ -380,7 +409,6 @@ const firebaseConfig = {
 
 const FUNCTIONS_REGION = "asia-southeast1";
 let mode = "couple";
-
 const $ = id => document.getElementById(id);
 
 function personForm(target) {
@@ -388,38 +416,24 @@ function personForm(target) {
     <div class="field">
       <label>성별 (대운 계산 참고)</label>
       <div class="pillrow">
-        <label class="pill">
-          <input type="radio" name="${target}gender" value="female" checked> 여성
-        </label>
-        <label class="pill">
-          <input type="radio" name="${target}gender" value="male"> 남성
-        </label>
+        <label class="pill"><input type="radio" name="${target}gender" value="female" checked> 여성</label>
+        <label class="pill"><input type="radio" name="${target}gender" value="male"> 남성</label>
       </div>
     </div>
-
     <div class="field">
       <label>생년월일 달력</label>
       <div class="pillrow">
-        <label class="pill">
-          <input type="radio" name="${target}calendar" value="solar" checked> 양력
-        </label>
-        <label class="pill">
-          <input type="radio" name="${target}calendar" value="lunar"> 음력
-        </label>
+        <label class="pill"><input type="radio" name="${target}calendar" value="solar" checked> 양력</label>
+        <label class="pill"><input type="radio" name="${target}calendar" value="lunar"> 음력</label>
       </div>
     </div>
-
     <div class="field">
       <label for="${target}date">생년월일</label>
       <input type="date" id="${target}date" min="1800-01-01" max="2300-12-31">
     </div>
-
     <div class="field hidden" id="${target}leapWrap">
-      <label class="pill">
-        <input type="checkbox" id="${target}leap"> 윤달에 태어났어요
-      </label>
+      <label class="pill"><input type="checkbox" id="${target}leap"> 윤달에 태어났어요</label>
     </div>
-
     <div class="field">
       <label for="${target}hour">태어난 시간</label>
       <select id="${target}hour">
@@ -446,8 +460,12 @@ function personForm(target) {
       const lunar = document.querySelector(
         `input[name="${target}calendar"]:checked`
       ).value === "lunar";
-
       $(target + "leapWrap").classList.toggle("hidden", !lunar);
+      const dateInput = $(target + "date");
+      dateInput.max = lunar ? "2100-12-31" : "2300-12-31";
+      if (dateInput.value && dateInput.value > dateInput.max) {
+        dateInput.value = "";
+      }
     });
   });
 }
@@ -459,30 +477,25 @@ function updateRelationshipFields() {
   const status = document.querySelector(
     'input[name="relationshipStatus"]:checked'
   ).value;
-
-  $("breakupDateWrap").classList.toggle(
-    "hidden",
-    status !== "separated"
-  );
+  $("breakupDateWrap").classList.toggle("hidden", status !== "separated");
 }
 
 document.querySelectorAll('input[name="relationshipStatus"]').forEach(el => {
   el.addEventListener("change", updateRelationshipFields);
 });
-
 updateRelationshipFields();
 
 function setMode(next) {
   mode = next;
-
   $("coupleTab").classList.toggle("active", next === "couple");
   $("singleTab").classList.toggle("active", next === "single");
   $("personBCard").classList.toggle("hidden", next === "single");
   $("relationshipCard").classList.toggle("hidden", next === "single");
+  $("singleRelationshipCard").classList.toggle("hidden", next !== "single");
 
   $("analyzeBtn").textContent = next === "couple"
     ? "두 사람의 프리미엄 궁합·재회운 분석하기 ✦"
-    : "나의 사주 심층 분석하기 ✦";
+    : "나의 사주·연애운 심층 분석하기 ✦";
 
   $("result").classList.add("hidden");
 }
@@ -492,37 +505,34 @@ $("singleTab").addEventListener("click", () => setMode("single"));
 
 function getPerson(target, defaultName) {
   const date = $(target + "date").value;
-
-  if (!date) {
-    throw new Error(defaultName + "의 생년월일을 입력해 주세요.");
-  }
+  if (!date) throw new Error(defaultName + "의 생년월일을 입력해 주세요.");
 
   const [year, month, day] = date.split("-").map(Number);
-
   const calendar = document.querySelector(
     `input[name="${target}calendar"]:checked`
   ).value;
 
+  const maxYear = calendar === "lunar" ? 2100 : 2300;
+  const checkDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    year < 1800 || year > maxYear ||
+    checkDate.getUTCFullYear() !== year ||
+    checkDate.getUTCMonth() !== month - 1 ||
+    checkDate.getUTCDate() !== day
+  ) {
+    throw new Error(defaultName + "의 생년월일을 다시 확인해 주세요. 음력은 1800~2100년, 양력은 1800~2300년까지 입력할 수 있습니다.");
+  }
   const gender = document.querySelector(
     `input[name="${target}gender"]:checked`
   ).value;
-
   const hourValue = $(target + "hour").value;
 
   return {
     name: ($(
       target === "personA" ? "nameA" : "nameB"
     ).value.trim() || defaultName).slice(0, 20),
-
-    year,
-    month,
-    day,
-    gender,
-    calendar,
-
-    isLeapMonth:
-      calendar === "lunar" && $(target + "leap").checked,
-
+    year, month, day, gender, calendar,
+    isLeapMonth: calendar === "lunar" && $(target + "leap").checked,
     hourKnown: hourValue !== "",
     hour: hourValue === "" ? 12 : Number(hourValue),
     minute: 0
@@ -531,16 +541,15 @@ function getPerson(target, defaultName) {
 
 function getRelationshipContext() {
   if (mode === "single") {
-    return {
-      status: "single",
-      breakupDate: null
-    };
+    const status = document.querySelector(
+      'input[name="singleRelationshipStatus"]:checked'
+    ).value;
+    return { status, breakupDate: null };
   }
 
   const status = document.querySelector(
     'input[name="relationshipStatus"]:checked'
   ).value;
-
   const breakupDate = $("breakupDate").value;
 
   if (status === "separated" && !breakupDate) {
@@ -555,11 +564,8 @@ function getRelationshipContext() {
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
   }[ch]));
 }
 
@@ -567,7 +573,6 @@ function renderList(items) {
   if (!Array.isArray(items) || !items.length) {
     return "<p>해당 항목은 추가 해석이 필요합니다.</p>";
   }
-
   return "<ul>" + items.map(x =>
     `<li>${escapeHTML(x)}</li>`
   ).join("") + "</ul>";
@@ -576,10 +581,8 @@ function renderList(items) {
 function renderPerson(person, label) {
   const p = person.pillars || {};
   const keys = [
-    ["year", "년주"],
-    ["month", "월주"],
-    ["day", "일주"],
-    ["hour", "시주"]
+    ["year", "년주"], ["month", "월주"],
+    ["day", "일주"], ["hour", "시주"]
   ];
 
   return `
@@ -588,16 +591,12 @@ function renderPerson(person, label) {
       <div class="pillar-grid">
         ${keys.map(([k, title]) => {
           const val = k === "hour" && !person.hourKnown
-            ? "미상"
-            : (p[k] || "미상");
-
+            ? "미상" : (p[k] || "미상");
           return `
             <div class="pillar">
               <small>${title}</small>
               <strong>${escapeHTML(val)}</strong>
-              <em>${k === "hour" && !person.hourKnown
-                ? "시간 미상"
-                : "천간·지지"}</em>
+              <em>${k === "hour" && !person.hourKnown ? "시간 미상" : "천간·지지"}</em>
             </div>
           `;
         }).join("")}
@@ -614,34 +613,47 @@ function renderYearlyFlow(items) {
   if (!Array.isArray(items) || !items.length) return "";
 
   return `
-    <h3 class="subheading">2026–2030 연도별 관계 흐름</h3>
-    <p class="desc">
-      각 연도의 간지와 두 사람의 원국을 바탕으로 살펴본 상징적 해석입니다.
-    </p>
-
-    ${items.map(item => `
-      <article class="year-card">
-        <div class="year-title">
-          <strong>${escapeHTML(item.year)}년</strong>
-          <span>${escapeHTML(item.ganji || "")}</span>
-        </div>
-
-        <h4>올해의 핵심 주제</h4>
-        <p>${escapeHTML(item.theme)}</p>
-
-        <h4>관계 흐름</h4>
-        <p>${escapeHTML(item.relationshipFlow)}</p>
-
-        <h4>재회 관점</h4>
-        <p>${escapeHTML(item.reunionConsideration)}</p>
-
-        <h4>주의할 점</h4>
-        <p>${escapeHTML(item.caution)}</p>
-
-        <h4>현실적인 조언</h4>
-        <p>${escapeHTML(item.advice)}</p>
-      </article>
+    <p class="desc">각 연도의 간지와 두 사람의 원국을 바탕으로 살펴본 상징적 해석입니다. 항목을 눌러 자세히 확인하세요.</p>
+    ${items.slice().sort((a,b)=>Number(a.year)-Number(b.year)).map((item,index) => `
+      <details class="year-card" ${index === 0 ? "open" : ""}>
+        <summary>
+          <div class="year-title">
+            <strong>${escapeHTML(item.year)}년</strong>
+            <span>${escapeHTML(item.ganji || "")}</span>
+          </div>
+        </summary>
+        <h4>올해의 핵심 주제</h4><p>${escapeHTML(item.theme)}</p>
+        <h4>관계 흐름</h4><p>${escapeHTML(item.relationshipFlow)}</p>
+        <h4>재회 관점</h4><p>${escapeHTML(item.reunionConsideration)}</p>
+        <h4>주의할 점</h4><p>${escapeHTML(item.caution)}</p>
+        <h4>현실적인 조언</h4><p>${escapeHTML(item.advice)}</p>
+      </details>
     `).join("")}
+  `;
+}
+
+function renderMonthlyLoveFlow(items) {
+  if (!Array.isArray(items) || !items.length) return "";
+
+  return `
+    <p class="desc">
+      2027년의 월별 관계 주제와 실천 조언입니다. 월을 눌러 해당 내용을 펼쳐 보세요.
+    </p>
+    ${items.slice().sort((a,b)=>Number(a.month)-Number(b.month))
+      .map((item,index) => `
+        <details class="year-card" ${index === 0 ? "open" : ""}>
+          <summary>
+            <div class="year-title">
+              <strong>${escapeHTML(item.month)}월</strong>
+              <span>${escapeHTML(item.theme)}</span>
+            </div>
+          </summary>
+          <h4>이달의 관계 흐름</h4>
+          <p>${escapeHTML(item.flow)}</p>
+          <h4>이달의 조언</h4>
+          <p>${escapeHTML(item.advice)}</p>
+        </details>
+      `).join("")}
   `;
 }
 
@@ -649,143 +661,235 @@ function renderReport(data) {
   const a = data.people?.[0];
   const b = data.people?.[1];
   const r = data.report || {};
+  const reportMode = data.mode || mode;
 
   if (!a) throw new Error("분석 결과에 첫 번째 사람의 정보가 없습니다.");
+
+  const textSection = (title, body) => body
+    ? `<section class="report-section"><h3>${escapeHTML(title)}</h3><p>${escapeHTML(body)}</p></section>`
+    : "";
+
+  const listSection = (title, items) => Array.isArray(items) && items.length
+    ? `<section class="report-section"><h3>${escapeHTML(title)}</h3>${renderList(items)}</section>`
+    : "";
+
+  const keywordSection = Array.isArray(r.keywords) && r.keywords.length
+    ? `<section class="report-section"><h3>핵심 키워드</h3>${r.keywords.map(x=>`<span class="chip">${escapeHTML(x)}</span>`).join("")}</section>`
+    : "";
+
+  const basisSection = `<p class="notice">${escapeHTML(r.basisNote || "전통 명리학의 상징 체계를 활용한 참고 콘텐츠입니다.")}</p>`;
+
+  const pages = [];
+
+  if (reportMode === "single") {
+    const statusText = data.relationshipContext?.status === "dating" ? "현재 연애 중" : "현재 솔로";
+    pages.push({
+      title:"나의 사주 원국",
+      subtitle:"태어난 순간의 원국과 전체적인 기질을 먼저 살펴봅니다.",
+      content:`
+        ${renderPerson(a, a.name || "나")}
+        <section class="report-section"><h3>현재 관계 상태</h3><p>${statusText}</p></section>
+        ${textSection("타고난 기질과 성격", r.personality || r.overall)}
+        ${listSection("나의 강점과 잠재력", r.strengths)}
+      `
+    });
+    pages.push({
+      title:"재물과 직업",
+      subtitle:"돈을 다루는 태도와 일하는 방식, 현실적인 균형점을 살펴봅니다.",
+      content:`
+        ${textSection("재물운과 소비 성향", r.money)}
+        ${textSection("직업·진로와 일의 방향", r.career)}
+      `
+    });
+    pages.push({
+      title:"인간관계와 일상",
+      subtitle:"사람들과 관계 맺는 방식과 생활 속에서 반복될 수 있는 패턴입니다.",
+      content:`
+        ${textSection("대인관계와 사회적 관계", r.socialRelations)}
+        ${textSection("감정 표현과 소통 방식", r.communication)}
+        ${textSection("일상과 생활의 특징", r.dailyLife)}
+      `
+    });
+    pages.push({
+      title:"연애 성향과 조화",
+      subtitle:"연애에서 중요하게 여기는 가치와 잘 맞는 관계의 조건을 살펴봅니다.",
+      content:`
+        ${textSection("나의 연애운 전체 흐름", r.loveOverview)}
+        ${textSection("타고난 연애 성향", r.loveStyle)}
+        ${textSection("나와 조화를 이루기 좋은 상대", r.idealPartner)}
+      `
+    });
+    pages.push({
+      title:"2027년 인연의 흐름",
+      subtitle:"새로운 만남을 대하는 태도와 관계에서의 강점·과제를 확인합니다.",
+      content:`
+        ${textSection("새로운 인연과 관계의 흐름", r.meetingFlow)}
+        ${textSection("관계에서 발휘되는 강점", r.relationshipStrengths)}
+        ${textSection("연애에서 살펴볼 부분", r.relationshipChallenges)}
+        <section class="report-section"><h3>2027년 월별 연애운</h3>${renderMonthlyLoveFlow(r.monthlyLoveFlow)}</section>
+      `
+    });
+  } else {
+    const context = data.relationshipContext || {};
+    const statusText = {
+      separated:"현재 헤어진 상태",
+      together:"현재 연애 중",
+      complicated:"썸 또는 복잡한 관계"
+    }[context.status] || "관계 상태 미상";
+    const contextHTML = `
+      <section class="report-section">
+        <h3>관계 분석 기준</h3>
+        <p>${statusText}</p>
+        ${context.breakupDate ? `<p>입력된 이별 시기: ${escapeHTML(context.breakupDate)}</p>` : ""}
+      </section>
+    `;
+
+    pages.push({
+      title:"두 사람의 관계 개요",
+      subtitle:"각자의 사주 원국과 두 사람 사이의 큰 관계 흐름입니다.",
+      content:`
+        ${renderPerson(a, a.name || "나")}
+        ${b ? renderPerson(b, b.name || "상대방") : ""}
+        ${contextHTML}
+        ${textSection("종합 궁합", r.overall)}
+        ${textSection("서로에게 끌리는 지점", r.attraction)}
+      `
+    });
+    pages.push({
+      title:"감정과 소통",
+      subtitle:"애정을 표현하는 방식과 서로의 마음을 이해하는 데 필요한 지점입니다.",
+      content:`
+        ${textSection("감정 표현과 애정 방식", r.emotionalPattern)}
+        ${textSection("소통 방식", r.communication)}
+      `
+    });
+    pages.push({
+      title:"일상과 갈등",
+      subtitle:"함께 생활할 때의 리듬과 갈등이 생기기 쉬운 지점을 살펴봅니다.",
+      content:`
+        ${textSection("일상과 생활 리듬", r.dailyLife)}
+        ${textSection("갈등이 생기기 쉬운 지점", r.friction)}
+        ${textSection("장기적인 관계의 조화", r.longTerm)}
+      `
+    });
+    pages.push({
+      title:"이별과 재회",
+      subtitle:"재회 여부를 단정하지 않고, 관계를 다시 이어갈 때 필요한 조건을 살펴봅니다.",
+      content:`
+        ${textSection("이별 패턴 분석", r.breakupPattern)}
+        ${textSection("재회에 관한 심층 분석", r.reunionAnalysis)}
+        ${textSection("다시 만났을 때의 관계", r.postReunion)}
+        ${listSection("관계를 이어가기 위한 조건", r.reunionConditions)}
+      `
+    });
+    pages.push({
+      title:"2026–2030 관계 흐름",
+      subtitle:"각 연도의 간지와 두 사람의 원국을 연결한 상징적 해석입니다.",
+      content:`<section class="report-section"><h3>연도별 관계 흐름</h3>${renderYearlyFlow(r.yearlyFlow)}</section>`
+    });
+  }
+
+  pages.push({
+    title:"실천 가이드",
+    subtitle:"해석을 현실의 선택과 행동에 연결하기 위한 마지막 정리입니다.",
+    content:`
+      ${listSection("실천 조언", r.advice)}
+      ${listSection("해석 시 유의할 점", r.cautions)}
+      ${keywordSection}
+      ${basisSection}
+    `
+  });
+
+  pages.push({
+    title:"마인드집 피드백",
+    subtitle:"더 나은 사주 리포트를 만들 수 있도록 솔직한 의견을 들려주세요.",
+    content:`
+      <section id="feedbackArea" class="card feedback-card" aria-live="polite">
+        <div class="feedback-status">피드백 설문을 불러오고 있습니다...</div>
+      </section>
+    `
+  });
+
+  const title = reportMode === "couple"
+    ? `${escapeHTML(a.name)}와 ${escapeHTML(b?.name || "상대방")}의 프리미엄 궁합`
+    : `${escapeHTML(a.name)}의 사주 리포트`;
 
   let html = `
     <div class="result-top">
       <div class="eyebrow">MINDZIP PREMIUM READING</div>
-      <h2>
-        ${mode === "couple"
-          ? `${escapeHTML(a.name)}와 ${escapeHTML(b?.name)}의 프리미엄 궁합`
-          : `${escapeHTML(a.name)}의 사주 리포트`}
-      </h2>
+      <h2>${title}</h2>
       <p class="desc">${escapeHTML(r.headline || "")}</p>
-      <div class="score-label">
-        ${escapeHTML(r.relationshipType || "관계의 특징을 살펴보세요")}
-      </div>
+      <div class="score-label">${escapeHTML(reportMode === "couple" ? (r.relationshipType || "두 사람의 관계") : "PERSONAL SAJU & LOVE REPORT")}</div>
     </div>
 
-    <div class="card">
-      ${renderPerson(a, a.name || "나")}
-      ${b ? renderPerson(b, b.name) : ""}
+    <div class="report-navigation">
+      <div class="report-navigation-top">
+        <strong id="reportCurrentTitle">${escapeHTML(pages[0].title)}</strong>
+        <span class="report-page-count" id="reportPageCount">1 / ${pages.length}</span>
+      </div>
+      <div class="report-progress"><div class="report-progress-fill" id="reportProgressFill"></div></div>
+      <nav class="report-page-nav" id="reportPageNav" aria-label="리포트 페이지">
+        ${pages.map((page,index)=>`<button type="button" data-go-page="${index}" class="${index===0?"active":""}">${index+1}. ${escapeHTML(page.title)}</button>`).join("")}
+      </nav>
     </div>
-  `;
 
-  if (mode === "couple") {
-    const context = data.relationshipContext || {};
-    const statusText = {
-      separated: "현재 헤어진 상태",
-      together: "현재 연애 중",
-      complicated: "썸 또는 복잡한 관계"
-    }[context.status] || "관계 상태 미상";
+    <div id="reportPages">
+      ${pages.map((page,index)=>`
+        <article class="report-page ${index===0?"active":""}" data-report-page="${index}">
+          <div class="card report-page-content">
+            <div class="report-page-heading">
+              <div class="eyebrow">CHAPTER ${String(index+1).padStart(2,"0")}</div>
+              <h3>${escapeHTML(page.title)}</h3>
+              <p>${escapeHTML(page.subtitle)}</p>
+            </div>
+            ${page.content}
+          </div>
+        </article>
+      `).join("")}
+    </div>
 
-    html += `
-      <div class="card">
-        <div class="report-section">
-          <h3>관계 분석 기준</h3>
-          <p>${statusText}</p>
-          ${context.breakupDate
-            ? `<p>입력된 이별 시기: ${escapeHTML(context.breakupDate)}</p>`
-            : ""}
-        </div>
-      </div>
-    `;
-  }
-
-  const sections = mode === "couple" ? [
-    ["종합 궁합", r.overall],
-    ["서로에게 끌리는 지점", r.attraction],
-    ["감정 표현과 애정 방식", r.emotionalPattern],
-    ["소통 방식", r.communication],
-    ["일상과 생활 리듬", r.dailyLife],
-    ["갈등이 생기기 쉬운 지점", r.friction],
-    ["장기적인 관계의 조화", r.longTerm],
-    ["이별 패턴 분석", r.breakupPattern],
-    ["재회에 관한 심층 분석", r.reunionAnalysis],
-    ["다시 만났을 때의 관계", r.postReunion]
-  ] : [
-    ["타고난 기질의 큰 흐름", r.overall],
-    ["강점과 활용", renderList(r.strengths)],
-    ["관계와 소통", r.communication],
-    ["일과 생활에서의 성향", r.dailyLife]
-  ];
-
-  html += `<div class="card">`;
-
-  sections.forEach(([title, body]) => {
-    if (!body) return;
-
-    const isList = typeof body === "string" && body.startsWith("<ul>");
-
-    html += `
-      <section class="report-section">
-        <h3>${title}</h3>
-        <div>${isList ? body : `<p>${escapeHTML(body)}</p>`}</div>
-      </section>
-    `;
-  });
-
-  if (mode === "couple") {
-    html += `
-      <section class="report-section">
-        <h3>관계를 이어가기 위한 조건</h3>
-        ${renderList(r.reunionConditions)}
-      </section>
-    `;
-
-    html += renderYearlyFlow(r.yearlyFlow);
-  }
-
-  html += `
-      <section class="report-section">
-        <h3>관계를 위한 실천 조언</h3>
-        ${renderList(r.advice)}
-      </section>
-
-      <section class="report-section">
-        <h3>해석 시 유의할 점</h3>
-        ${renderList(r.cautions)}
-      </section>
-  `;
-
-  if (Array.isArray(r.keywords)) {
-    html += `
-      <div class="report-section">
-        <h3>핵심 키워드</h3>
-        ${r.keywords.map(x =>
-          `<span class="chip">${escapeHTML(x)}</span>`
-        ).join("")}
-      </div>
-    `;
-  }
-
-  html += `
-      <p class="notice">
-        ${escapeHTML(r.basisNote || "전통 명리학의 상징 체계를 활용한 참고 콘텐츠입니다.")}
-      </p>
+    <div class="report-page-footer">
+      <button class="secondary" id="reportPrev" type="button" disabled>이전 페이지</button>
+      <button class="secondary" id="reportNext" type="button">다음 페이지</button>
     </div>
 
     <div class="actions">
-      <button class="secondary" id="printBtn">결과 인쇄</button>
-      <button class="secondary" id="againBtn">다시 분석</button>
+      <button class="secondary" id="printBtn" type="button">결과 인쇄</button>
+      <button class="secondary" id="againBtn" type="button">다시 분석</button>
     </div>
-
-    <section id="feedbackArea" class="card feedback-card" aria-live="polite">
-      <div class="feedback-status">피드백 설문을 불러오고 있습니다...</div>
-    </section>
   `;
 
   $("result").innerHTML = html;
 
-  $("printBtn").addEventListener("click", () => window.print());
+  let currentPage = 0;
+  const pageEls = Array.from(document.querySelectorAll("[data-report-page]"));
+  const pageButtons = Array.from(document.querySelectorAll("[data-go-page]"));
+  const prevButton = $("reportPrev");
+  const nextButton = $("reportNext");
 
-  $("againBtn").addEventListener("click", () => {
+  function showReportPage(index, shouldScroll = true) {
+    currentPage = Math.max(0, Math.min(index, pageEls.length - 1));
+    pageEls.forEach((page,i)=>page.classList.toggle("active",i===currentPage));
+    pageButtons.forEach((button,i)=>button.classList.toggle("active",i===currentPage));
+    $("reportCurrentTitle").textContent = pages[currentPage].title;
+    $("reportPageCount").textContent = `${currentPage+1} / ${pageEls.length}`;
+    $("reportProgressFill").style.width = `${((currentPage+1)/pageEls.length)*100}%`;
+    prevButton.disabled = currentPage===0;
+    nextButton.textContent = currentPage===pageEls.length-1 ? "첫 페이지로" : "다음 페이지";
+    if (shouldScroll) $("result").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  prevButton.addEventListener("click",()=>showReportPage(currentPage-1));
+  nextButton.addEventListener("click",()=>showReportPage(currentPage===pageEls.length-1?0:currentPage+1));
+  pageButtons.forEach(button=>button.addEventListener("click",()=>showReportPage(Number(button.dataset.goPage))));
+  $("printBtn").addEventListener("click",()=>window.print());
+  $("againBtn").addEventListener("click",()=>{
     $("result").classList.add("hidden");
-    $("inputArea").scrollIntoView({ behavior: "smooth" });
+    $("inputArea").scrollIntoView({behavior:"smooth"});
   });
 
-  loadFeedbackSurvey(data.mode || mode);
+  showReportPage(0,false);
+  loadFeedbackSurvey(reportMode);
 }
 
 const FEEDBACK_OPTIONS = {
@@ -953,27 +1057,18 @@ async function loadFeedbackSurvey(analysisMode) {
   }
 }
 
-
 async function analyze() {
   const btn = $("analyzeBtn");
   const result = $("result");
-
   let timer = null;
   let startedAt = null;
-
-  // 먼저 입력값을 확인해 잘못된 요청으로 로딩이 시작되지 않게 합니다.
   let people;
   let relationshipContext;
 
   try {
     people = [getPerson("personA", "나")];
-
-    if (mode === "couple") {
-      people.push(getPerson("personB", "상대방"));
-    }
-
+    if (mode === "couple") people.push(getPerson("personB", "상대방"));
     relationshipContext = getRelationshipContext();
-
   } catch (err) {
     result.classList.remove("hidden");
     result.innerHTML = `
@@ -987,31 +1082,23 @@ async function analyze() {
 
   btn.disabled = true;
   btn.textContent = "AI 심층 분석을 준비하고 있습니다...";
-
   result.classList.remove("hidden");
 
   result.innerHTML = `
     <div class="card">
       <div class="loading-box">
         <div class="loading-moon">☾</div>
-
-        <div class="loading-title">
-          MINDZIP PREMIUM ANALYSIS
-        </div>
-
+        <div class="loading-title">MINDZIP PREMIUM ANALYSIS</div>
         <div id="loadingMessage" class="loading-message">
           출생 정보를 확인하고 분석을 준비하고 있습니다.
         </div>
-
         <div class="loading-time">
           분석 경과 시간 <strong id="loadingSeconds">0</strong>초
         </div>
-
         <div class="loading-note">
           일반적으로 약 20~60초 정도 소요될 수 있습니다.<br>
           분석 내용과 서버 상황에 따라 더 오래 걸릴 수 있습니다.
         </div>
-
         <div id="loadingWarning" class="loading-warning hidden">
           분석이 평소보다 오래 걸리고 있습니다.<br>
           결과를 생성하고 있으니 잠시만 기다려 주세요.
@@ -1024,36 +1111,22 @@ async function analyze() {
 
   function updateLoading() {
     const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-
     const seconds = $("loadingSeconds");
     const message = $("loadingMessage");
     const warning = $("loadingWarning");
 
-    if (seconds) {
-      seconds.textContent = elapsed;
-    }
-
+    if (seconds) seconds.textContent = elapsed;
     if (!message) return;
 
-    if (elapsed < 5) {
-      message.textContent =
-        "출생 정보를 확인하고 만세력 계산을 준비하고 있습니다.";
-    } else if (elapsed < 15) {
-      message.textContent =
-        "두 사람의 사주 원국과 오행의 관계를 살펴보고 있습니다.";
-    } else if (elapsed < 40) {
-      message.textContent =
-        "AI가 궁합과 감정 패턴을 심층적으로 분석하고 있습니다.";
+    if (elapsed < 8) {
+      message.textContent = "출생 정보를 확인하고 사주 원국 계산을 준비하고 있습니다.";
+    } else if (elapsed < 35) {
+      message.textContent = "AI가 전달된 사주 자료를 바탕으로 분야별 해석을 생성하고 있습니다.";
     } else if (elapsed < 60) {
-      message.textContent =
-        "2026~2030년의 관계 흐름과 재회에 관한 내용을 정리하고 있습니다.";
+      message.textContent = "분석 결과를 정리하고 있습니다. 잠시만 더 기다려 주세요.";
     } else {
-      message.textContent =
-        "분석 결과를 생성하고 있습니다. 조금만 더 기다려 주세요.";
-
-      if (warning) {
-        warning.classList.remove("hidden");
-      }
+      message.textContent = "분석 요청을 계속 처리하고 있습니다. 이 화면을 닫지 말아 주세요.";
+      if (warning) warning.classList.remove("hidden");
     }
   }
 
@@ -1061,21 +1134,14 @@ async function analyze() {
   timer = setInterval(updateLoading, 1000);
 
   try {
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 
     const auth = firebase.auth();
-
-    if (!auth.currentUser) {
-      await auth.signInAnonymously();
-    }
+    if (!auth.currentUser) await auth.signInAnonymously();
 
     const callable = firebase.app()
       .functions(FUNCTIONS_REGION)
-      .httpsCallable("generateSajuReport", {
-        timeout: 120000
-      });
+      .httpsCallable("generateSajuReport", { timeout: 120000 });
 
     const response = await callable({
       mode,
@@ -1084,35 +1150,23 @@ async function analyze() {
     });
 
     renderReport(response.data);
-
-    result.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
 
   } catch (err) {
     console.error("MINDZIP SAJU 분석 오류:", err);
-
     let message = err.message || "분석 중 오류가 발생했습니다.";
 
     if (err.code === "functions/unauthenticated") {
-      message =
-        "익명 인증이 필요합니다. Firebase Authentication에서 익명 로그인을 활성화해 주세요.";
+      message = "익명 인증이 필요합니다. Firebase Authentication에서 익명 로그인을 활성화해 주세요.";
     }
-
     if (err.code === "functions/resource-exhausted") {
-      message =
-        "오늘 사용할 수 있는 분석 횟수를 초과했습니다. 내일 다시 이용해 주세요.";
+      message = "오늘 사용할 수 있는 분석 횟수를 초과했습니다. 내일 다시 이용해 주세요.";
     }
-
     if (err.code === "functions/not-found") {
-      message =
-        "Cloud Function을 찾을 수 없습니다. 함수 이름과 배포 리전을 확인해 주세요.";
+      message = "Cloud Function을 찾을 수 없습니다. 함수 이름과 배포 리전을 확인해 주세요.";
     }
-
     if (err.code === "functions/deadline-exceeded") {
-      message =
-        "분석 시간이 너무 길어 요청이 종료되었습니다. 잠시 후 다시 시도해 주세요.";
+      message = "분석 시간이 너무 길어 요청이 종료되었습니다. 잠시 후 다시 시도해 주세요.";
     }
 
     result.innerHTML = `
@@ -1130,18 +1184,13 @@ async function analyze() {
     `;
 
   } finally {
-    if (timer) {
-      clearInterval(timer);
-    }
-
+    if (timer) clearInterval(timer);
     btn.disabled = false;
-
     btn.textContent = mode === "couple"
       ? "두 사람의 프리미엄 궁합·재회운 분석하기 ✦"
-      : "나의 사주 심층 분석하기 ✦";
+      : "나의 사주·연애운 심층 분석하기 ✦";
   }
 }
-
 
 $("analyzeBtn").addEventListener("click", analyze);
 </script>
